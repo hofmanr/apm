@@ -40,20 +40,23 @@
                 [style.margin.px]='imageMargin' />
               }
             </td>
-            <td><h3>{{product.productName}}</h3><div>{{product.description}}</div></td>
+            <td>
+              <h3>{{product.productName}}</h3>
+              <div>{{product.description}}</div>
+            </td>
             <td>{{product.productCode | uppercase | convertToSpaces:'-'}}</td>
             <td>{{product.releaseDate | date:'dd-MM-yyyy'}}</td>
             <td>
               <div [ngClass]='getPricesClasses(product)'>
-              <!-- <div [ngClass]='{strikethrough: product.discount}'> -->
-              <!-- <div [class.strikethrough]='product.discount'> -->
+                <!-- <div [ngClass]='{strikethrough: product.discount}'> -->
+                <!-- <div [class.strikethrough]='product.discount'> -->
                 {{product.price | currency:'EUR':'symbol':'1.2-2'}}
               </div>
               @if (product.discount) {
-                <div>{{product.price - (product.price * product.discount) | currency:'EUR':'symbol':'1.2-2'}} (Sale)</div>
+              <div>{{product.price - (product.price * product.discount) | currency:'EUR':'symbol':'1.2-2'}} (Sale)</div>
               }
             </td>
-            <td>{{product.starRating}}</td>
+            <td><pm-star [rating]='product.starRating' (ratingClicked)="onRatingClicked($event)"></pm-star></td>
           </tr>
           } @empty {
           <tr>
