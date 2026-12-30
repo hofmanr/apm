@@ -3,10 +3,11 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IProduct } from './product.interface';
 import { ConvertToSpacesPipe } from '../shared/convert-to-spaces.pipe';
+import { StarComponent } from '../shared/star.component';
 
 @Component({
   selector: 'pm-products',
-  imports: [FormsModule, UpperCasePipe, DatePipe, CurrencyPipe, ConvertToSpacesPipe, NgClass],
+  imports: [FormsModule, UpperCasePipe, DatePipe, CurrencyPipe, ConvertToSpacesPipe, NgClass, StarComponent],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.css',
 })
@@ -71,5 +72,9 @@ export class ProductListComponent implements OnInit {
 
   getPricesClasses(product: IProduct): { [klass: string]: boolean; } {
     return { 'strikethrough': product.discount !== undefined && product.discount > 0 };
+  }
+
+  onRatingClicked(rating: number) {
+    console.log(`The rating ${rating} was clicked!`);
   }
 }
