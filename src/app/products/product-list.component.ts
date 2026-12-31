@@ -1,46 +1,27 @@
 import { CurrencyPipe, DatePipe, NgClass, UpperCasePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IProduct } from './product.interface';
 import { ConvertToSpacesPipe } from '../shared/convert-to-spaces.pipe';
 import { StarComponent } from '../shared/star.component';
+import { ProductService } from './product.service';
 
 @Component({
   selector: 'pm-products',
   imports: [FormsModule, UpperCasePipe, DatePipe, CurrencyPipe, ConvertToSpacesPipe, NgClass, StarComponent],
+  providers: [ProductService],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.css',
 })
 export class ProductListComponent implements OnInit {
   pageTitle: string = 'Product List';
-  products: IProduct[] = [
-    {
-      productId: 2,
-      productName: "Garden Cart",
-      productCode: "GDN-0023",
-      releaseDate: "March 18, 2016",
-      description: "15 gallon capacity rolling garden cart",
-      price: 32.99,
-      starRating: 4.2,
-      imageUrl: "assets/images/garden_cart.png",
-      discount: 0.2
-    },
-    {
-      productId: 5,
-      productName: "Hammer",
-      productCode: "TBX-0048",
-      releaseDate: "May 21, 2016",
-      description: "Curved claw steel hammer",
-      price: 8.9,
-      starRating: 4.8,
-      imageUrl: "assets/images/hammer.png"
-    }
-  ];
+  products: IProduct[] = [];
   imageWidth: number = 50;
   imageMargin: number = 2;
   showImage: boolean = false;
   filteredProducts: IProduct[] | undefined;
-  private _listFilter: string;
+  private _listFilter: string = '';
+  private productService: ProductService = inject(ProductService);
 
   public get listFilter(): string {
     return this._listFilter;
@@ -57,13 +38,12 @@ export class ProductListComponent implements OnInit {
     );
   }
 
-  constructor() {
-    this.filteredProducts = this.products;
-    this._listFilter = '';
-  }
+  // constructor(private productService: ProductService) {
+  // }
 
   ngOnInit(): void {
-    console.log('In OnInit');
+    this.products = this.productService.getProducts();
+    this.filteredProducts = this.products;
   }
 
   toggleImage() {
